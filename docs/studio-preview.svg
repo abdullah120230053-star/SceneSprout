@@ -10,10 +10,10 @@
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #183829; }
       .badge { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #284d3b; }
       .prog { animation: fillBar 4.5s ease-in-out infinite; }
-      .check-1 { opacity: 0; animation: popIn 4.5s ease-in-out 0.3s infinite; }
-      .check-2 { opacity: 0; animation: popIn 4.5s ease-in-out 0.9s infinite; }
-      .check-3 { opacity: 0; animation: popIn 4.5s ease-in-out 1.5s infinite; }
-      .check-4 { opacity: 0; animation: popIn 4.5s ease-in-out 2.1s infinite; }
+      .check-1 { opacity: 0; transform-box: fill-box; transform-origin: center; animation: popIn 4.5s ease-in-out 0.3s infinite; }
+      .check-2 { opacity: 0; transform-box: fill-box; transform-origin: center; animation: popIn 4.5s ease-in-out 0.9s infinite; }
+      .check-3 { opacity: 0; transform-box: fill-box; transform-origin: center; animation: popIn 4.5s ease-in-out 1.5s infinite; }
+      .check-4 { opacity: 0; transform-box: fill-box; transform-origin: center; animation: popIn 4.5s ease-in-out 2.1s infinite; }
       .zip-glow { animation: zipPulse 4.5s ease-in-out infinite; }
       @keyframes fillBar {
         0%, 8% { width: 20px; }

@@ -35,20 +35,15 @@
       .float-slow {
         animation: floatY 5s ease-in-out infinite;
       }
-      .sparkle-1 {
-        transform-origin: 640px 64px;
-        animation: pulseSpin 3.6s ease-in-out infinite;
+      .sparkle {
+        transform-box: fill-box;
+        transform-origin: center;
       }
-      .sparkle-2 {
-        transform-origin: 895px 212px;
-        animation: pulseSpin 4.2s ease-in-out 0.9s infinite;
-      }
-      .sparkle-3 {
-        transform-origin: 58px 54px;
-        animation: pulseSpin 3.8s ease-in-out 0.4s infinite;
-      }
+      .sparkle-1 { animation: pulseSpin 3.6s ease-in-out infinite; }
+      .sparkle-2 { animation: pulseSpin 4.2s ease-in-out 0.9s infinite; }
+      .sparkle-3 { animation: pulseSpin 3.8s ease-in-out 0.4s infinite; }
       .shimmer {
-        animation: barSlide 4s ease-in-out infinite;
+        animation: barPulse 3.5s ease-in-out infinite;
       }
       @keyframes drawInk {
         0%, 8% { stroke-dashoffset: 260; }
@@ -73,9 +68,9 @@
         0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
         50% { transform: scale(1.18) rotate(18deg); opacity: 1; }
       }
-      @keyframes barSlide {
-        0%, 100% { transform: scaleX(0.92); opacity: 0.85; }
-        50% { transform: scaleX(1.04); opacity: 1; }
+      @keyframes barPulse {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
       }
     </style>
   </defs>
@@ -90,11 +85,8 @@
 
   <!-- Left Content -->
   <g transform="translate(56, 52)">
-    <!-- Sparkle badge -->
-    <g class="sparkle-3" transform="translate(-58, -54)">
-      <path d="M58 44 L61 51 L68 54 L61 57 L58 64 L55 57 L48 54 L55 51 Z" fill="#9b4e2d"/>
-    </g>
-    <text x="18" y="6" class="eyebrow">COLORING BOOK STUDIO</text>
+    <path class="sparkle sparkle-3" d="M6 -6 L8.5 -0.5 L14 2 L8.5 4.5 L6 10 L3.5 4.5 L-2 2 L3.5 -0.5 Z" fill="#9b4e2d"/>
+    <text x="20" y="6" class="eyebrow">COLORING BOOK STUDIO</text>
 
     <text x="0" y="56" class="title" font-size="48">Scene<tspan fill="#284d3b">Sprout</tspan></text>
     <rect x="0" y="70" width="132" height="4" rx="2" fill="url(#accentGrad)" class="shimmer"/>
@@ -118,50 +110,48 @@
     </g>
   </g>
 
-  <!-- Right Animated Open Coloring Book Illustration -->
-  <g class="float-slow" transform="translate(615, 36)">
-    <!-- Book Cover / Shadow -->
-    <rect x="12" y="16" width="276" height="196" rx="12" fill="#284d3b" filter="url(#cardShadow)"/>
-    <!-- Left Page (Color Reference) -->
-    <rect x="22" y="24" width="124" height="180" rx="6" fill="#fffdf8"/>
-    <!-- Right Page (Live Ink Drawing) -->
-    <rect x="154" y="24" width="124" height="180" rx="6" fill="#ffffff"/>
-    <!-- Spine -->
-    <rect x="146" y="24" width="8" height="180" fill="#e5e9de"/>
+  <!-- Right Animated Open Coloring Book Illustration (outer group handles position, inner group handles floatY) -->
+  <g transform="translate(615, 36)">
+    <g class="float-slow">
+      <!-- Book Cover / Shadow -->
+      <rect x="12" y="16" width="276" height="196" rx="12" fill="#284d3b" filter="url(#cardShadow)"/>
+      <!-- Left Page (Color Reference) -->
+      <rect x="22" y="24" width="124" height="180" rx="6" fill="#fffdf8"/>
+      <!-- Right Page (Live Ink Drawing) -->
+      <rect x="154" y="24" width="124" height="180" rx="6" fill="#ffffff"/>
+      <!-- Spine -->
+      <rect x="146" y="24" width="8" height="180" fill="#e5e9de"/>
 
-    <!-- Left Page: Color Reference Blooms -->
-    <g transform="translate(34, 42)">
-      <rect x="0" y="0" width="100" height="132" rx="4" fill="#f6f4ed" stroke="#deded1"/>
-      <!-- Sky & Sun -->
-      <circle cx="74" cy="28" r="14" fill="#f3b664" class="color-bloom"/>
-      <!-- Rolling Hills -->
-      <path d="M4 98 Q34 68 62 94 T96 88 L96 128 L4 128 Z" fill="#8bb174" class="color-bloom"/>
-      <path d="M4 110 Q48 86 96 108 L96 128 L4 128 Z" fill="#4a825b" class="color-bloom"/>
-      <!-- Palace Dome -->
-      <path d="M26 92 L26 64 Q42 42 58 64 L58 92 Z" fill="#d98a5f" class="color-bloom"/>
-      <!-- Outlines on Color Page -->
-      <circle cx="74" cy="28" r="14" fill="none" stroke="#212d26" stroke-width="2"/>
-      <path d="M26 92 L26 64 Q42 42 58 64 L58 92" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
-      <path d="M4 98 Q34 68 62 94 T96 88" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
-      <text x="50" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#536057">FULL COLOR</text>
-    </g>
+      <!-- Left Page: Color Reference Blooms -->
+      <g transform="translate(34, 42)">
+        <rect x="0" y="0" width="100" height="132" rx="4" fill="#f6f4ed" stroke="#deded1"/>
+        <!-- Sky & Sun -->
+        <circle cx="74" cy="28" r="14" fill="#f3b664" class="color-bloom"/>
+        <!-- Rolling Hills -->
+        <path d="M4 98 Q34 68 62 94 T96 88 L96 128 L4 128 Z" fill="#8bb174" class="color-bloom"/>
+        <path d="M4 110 Q48 86 96 108 L96 128 L4 128 Z" fill="#4a825b" class="color-bloom"/>
+        <!-- Palace Dome -->
+        <path d="M26 92 L26 64 Q42 42 58 64 L58 92 Z" fill="#d98a5f" class="color-bloom"/>
+        <!-- Outlines on Color Page -->
+        <circle cx="74" cy="28" r="14" fill="none" stroke="#212d26" stroke-width="2"/>
+        <path d="M26 92 L26 64 Q42 42 58 64 L58 92" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 98 Q34 68 62 94 T96 88" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
+        <text x="50" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#536057">FULL COLOR</text>
+      </g>
 
-    <!-- Right Page: Animated Ink-Drawing Coloring Page -->
-    <g transform="translate(166, 42)">
-      <rect x="0" y="0" width="100" height="132" rx="4" fill="#ffffff" stroke="#deded1"/>
-      <circle cx="74" cy="28" r="14" fill="none" stroke="#212d26" stroke-width="2.4" class="draw-line-delay"/>
-      <path d="M26 92 L26 64 Q42 42 58 64 L58 92 Z" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linejoin="round" class="draw-line"/>
-      <path d="M4 98 Q34 68 62 94 T96 88" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linecap="round" class="draw-line"/>
-      <path d="M4 112 Q48 90 96 110" fill="none" stroke="#212d26" stroke-width="2.2" stroke-linecap="round" class="draw-line-delay"/>
-      <text x="50" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#284d3b">LINE ART</text>
+      <!-- Right Page: Animated Ink-Drawing Coloring Page -->
+      <g transform="translate(166, 42)">
+        <rect x="0" y="0" width="100" height="132" rx="4" fill="#ffffff" stroke="#deded1"/>
+        <circle cx="74" cy="28" r="14" fill="none" stroke="#212d26" stroke-width="2.4" class="draw-line-delay"/>
+        <path d="M26 92 L26 64 Q42 42 58 64 L58 92 Z" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linejoin="round" class="draw-line"/>
+        <path d="M4 98 Q34 68 62 94 T96 88" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linecap="round" class="draw-line"/>
+        <path d="M4 112 Q48 90 96 110" fill="none" stroke="#212d26" stroke-width="2.2" stroke-linecap="round" class="draw-line-delay"/>
+        <text x="50" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#284d3b">LINE ART</text>
+      </g>
     </g>
   </g>
 
   <!-- Floating Sparkles -->
-  <g class="sparkle-1">
-    <path d="M640 50 L644 60 L654 64 L644 68 L640 78 L636 68 L626 64 L636 60 Z" fill="#284d3b"/>
-  </g>
-  <g class="sparkle-2">
-    <path d="M895 198 L899 208 L909 212 L899 216 L895 226 L891 216 L881 212 L891 208 Z" fill="#9b4e2d"/>
-  </g>
+  <path class="sparkle sparkle-1" d="M604 42 L608 52 L618 56 L608 60 L604 70 L600 60 L590 56 L600 52 Z" fill="#284d3b"/>
+  <path class="sparkle sparkle-2" d="M915 198 L919 208 L929 212 L919 216 L915 226 L911 216 L901 212 L911 208 Z" fill="#9b4e2d"/>
 </svg>
