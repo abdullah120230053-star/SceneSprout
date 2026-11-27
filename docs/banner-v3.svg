@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="SceneSprout — Local Coloring Book Studio for Amazon KDP">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f4ed"/>
+      <stop offset="55%" stop-color="#eff2e6"/>
+      <stop offset="100%" stop-color="#e5ece0"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#284d3b"/>
+      <stop offset="50%" stop-color="#3b6e55"/>
+      <stop offset="100%" stop-color="#9b4e2d"/>
+    </linearGradient>
+    <style>
+      .title { font-family: Georgia, "Times New Roman", serif; font-weight: 700; fill: #212d26; }
+      .eyebrow { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2.4px; fill: #9b4e2d; }
+      .subtitle { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; fill: #536057; }
+      .pill-text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; font-size: 12px; fill: #183829; }
+      .page-label { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; }
+      .draw-line {
+        stroke-dasharray: 260;
+        stroke-dashoffset: 260;
+        animation: drawInk 4.5s ease-in-out infinite;
+      }
+      .draw-line-delay {
+        stroke-dasharray: 180;
+        stroke-dashoffset: 180;
+        animation: drawInk2 4.5s ease-in-out infinite;
+      }
+      .color-bloom {
+        opacity: 0;
+        animation: bloom 4.5s ease-in-out infinite;
+      }
+      .sparkle {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .sparkle-1 { animation: pulseSpin 3.6s ease-in-out infinite; }
+      .sparkle-2 { animation: pulseSpin 4.2s ease-in-out 0.9s infinite; }
+      .sparkle-3 { animation: pulseSpin 3.8s ease-in-out 0.4s infinite; }
+      .shimmer { animation: barPulse 3.5s ease-in-out infinite; }
+      @keyframes drawInk {
+        0%, 8% { stroke-dashoffset: 260; }
+        42%, 85% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 260; }
+      }
+      @keyframes drawInk2 {
+        0%, 16% { stroke-dashoffset: 180; }
+        50%, 85% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 180; }
+      }
+      @keyframes bloom {
+        0%, 35% { opacity: 0; }
+        55%, 82% { opacity: 0.9; }
+        100% { opacity: 0; }
+      }
+      @keyframes pulseSpin {
+        0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+        50% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+      }
+      @keyframes barPulse {
+        0%, 100% { opacity: 0.78; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background & Border -->
+  <rect width="960" height="280" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="958" height="278" rx="17" fill="none" stroke="#deded1" stroke-width="2"/>
+
+  <!-- Decorative background circles -->
+  <circle cx="840" cy="60" r="110" fill="#284d3b" opacity="0.04"/>
+  <circle cx="720" cy="230" r="85" fill="#9b4e2d" opacity="0.05"/>
+
+  <!-- Left Content (Absolute Coordinates) -->
+  <path class="sparkle sparkle-3" d="M62 46 L64.5 51.5 L70 54 L64.5 56.5 L62 62 L59.5 56.5 L54 54 L59.5 51.5 Z" fill="#9b4e2d"/>
+  <text x="76" y="58" class="eyebrow">COLORING BOOK STUDIO</text>
+
+  <text x="56" y="108" class="title" font-size="48">Scene<tspan fill="#284d3b">Sprout</tspan></text>
+  <rect x="56" y="122" width="132" height="4" rx="2" fill="url(#accentGrad)" class="shimmer"/>
+
+  <text x="56" y="158" class="subtitle">Turn a story, brief, or scene into print-ready</text>
+  <text x="56" y="181" class="subtitle">coloring books and wrap covers for Amazon KDP.</text>
+
+  <!-- Feature Pills (Absolute Coordinates) -->
+  <rect x="56" y="204" width="134" height="30" rx="15" fill="#fffdf8" stroke="#deded1"/>
+  <circle cx="72" cy="219" r="4" fill="#284d3b"/>
+  <text x="83" y="223" class="pill-text">GPT-6 Planning</text>
+
+  <rect x="200" y="204" width="152" height="30" rx="15" fill="#fffdf8" stroke="#deded1"/>
+  <circle cx="216" cy="219" r="4" fill="#9b4e2d"/>
+  <text x="227" y="223" class="pill-text">Sunburst Line Art</text>
+
+  <rect x="362" y="204" width="136" height="30" rx="15" fill="#fffdf8" stroke="#deded1"/>
+  <circle cx="378" cy="219" r="4" fill="#4a825b"/>
+  <text x="389" y="223" class="pill-text">KDP PDF + ZIP</text>
+
+  <!-- Right Open Coloring Book (Absolute Coordinates: x=627..903, y=42..238) -->
+  <!-- Subtle shadow -->
+  <rect x="629" y="48" width="276" height="196" rx="12" fill="#183829" opacity="0.12"/>
+  <!-- Book Cover -->
+  <rect x="627" y="42" width="276" height="196" rx="12" fill="#284d3b"/>
+  <!-- Left Page (Color Reference) -->
+  <rect x="637" y="50" width="124" height="180" rx="6" fill="#fffdf8"/>
+  <!-- Right Page (Live Ink Drawing) -->
+  <rect x="769" y="50" width="124" height="180" rx="6" fill="#ffffff"/>
+  <!-- Spine -->
+  <rect x="761" y="50" width="8" height="180" fill="#e5e9de"/>
+
+  <!-- Left Page Art (x=649, y=68) -->
+  <rect x="649" y="68" width="100" height="132" rx="4" fill="#f6f4ed" stroke="#deded1"/>
+  <circle cx="723" cy="96" r="14" fill="#f3b664" class="color-bloom"/>
+  <path d="M653 166 Q683 136 711 162 T745 156 L745 196 L653 196 Z" fill="#8bb174" class="color-bloom"/>
+  <path d="M653 178 Q697 154 745 176 L745 196 L653 196 Z" fill="#4a825b" class="color-bloom"/>
+  <path d="M675 160 L675 132 Q691 110 707 132 L707 160 Z" fill="#d98a5f" class="color-bloom"/>
+  <circle cx="723" cy="96" r="14" fill="none" stroke="#212d26" stroke-width="2"/>
+  <path d="M675 160 L675 132 Q691 110 707 132 L707 160" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
+  <path d="M653 166 Q683 136 711 162 T745 156" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
+  <text x="699" y="218" text-anchor="middle" class="page-label" fill="#536057">FULL COLOR</text>
+
+  <!-- Right Page Art (x=781, y=68) -->
+  <rect x="781" y="68" width="100" height="132" rx="4" fill="#ffffff" stroke="#deded1"/>
+  <circle cx="855" cy="96" r="14" fill="none" stroke="#212d26" stroke-width="2.4" class="draw-line-delay"/>
+  <path d="M807 160 L807 132 Q823 110 839 132 L839 160 Z" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linejoin="round" class="draw-line"/>
+  <path d="M785 166 Q815 136 843 162 T877 156" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linecap="round" class="draw-line"/>
+  <path d="M785 180 Q829 158 877 178" fill="none" stroke="#212d26" stroke-width="2.2" stroke-linecap="round" class="draw-line-delay"/>
+  <text x="831" y="218" text-anchor="middle" class="page-label" fill="#284d3b">LINE ART</text>
+
+  <!-- Floating Sparkles -->
+  <path class="sparkle sparkle-1" d="M604 38 L608 48 L618 52 L608 56 L604 66 L600 56 L590 52 L600 48 Z" fill="#284d3b"/>
+  <path class="sparkle sparkle-2" d="M920 202 L924 212 L934 216 L924 220 L920 230 L916 220 L906 216 L916 212 Z" fill="#9b4e2d"/>
+</svg>

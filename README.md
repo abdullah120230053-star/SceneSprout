@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg?v=2" alt="SceneSprout — Local Coloring Book Studio for Amazon KDP" width="100%">
+  <img src="docs/banner-v3.svg" alt="SceneSprout — Local Coloring Book Studio for Amazon KDP" width="100%">
 </p>
 
 <p align="center">
