@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="960" height="176" role="img" aria-label="SceneSprout 4-step workflow: Brief to GPT Plan to Sunburst Art to KDP Export">
+  <defs>
+    <style>
+      .card { fill: #fffdf8; stroke: #deded1; stroke-width: 1.5; }
+      .step-num { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; fill: #9b4e2d; }
+      .step-title { font-family: Georgia, serif; font-size: 16px; font-weight: 700; fill: #212d26; }
+      .step-desc { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #536057; }
+      .flow-line {
+        stroke: #284d3b;
+        stroke-width: 2.2;
+        stroke-dasharray: 6 6;
+        fill: none;
+        animation: flowDash 1.4s linear infinite;
+      }
+      .pulse-1 { animation: stepGlow 6s ease-in-out 0s infinite; }
+      .pulse-2 { animation: stepGlow 6s ease-in-out 1.5s infinite; }
+      .pulse-3 { animation: stepGlow 6s ease-in-out 3s infinite; }
+      .pulse-4 { animation: stepGlow 6s ease-in-out 4.5s infinite; }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes stepGlow {
+        0%, 22%, 100% { stroke: #deded1; stroke-width: 1.5; }
+        10% { stroke: #284d3b; stroke-width: 2.5; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="176" rx="14" fill="#f6f4ed"/>
+
+  <!-- Animated Connector Arrows -->
+  <path d="M222 88 L258 88" class="flow-line"/>
+  <path d="M462 88 L498 88" class="flow-line"/>
+  <path d="M702 88 L738 88" class="flow-line"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(22, 24)">
+    <rect width="200" height="128" rx="12" class="card pulse-1"/>
+    <circle cx="28" cy="30" r="12" fill="#e9eee3"/>
+    <path d="M23 30 h10 M23 26 h10 M23 34 h6" stroke="#284d3b" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="48" y="34" class="step-num">STEP 01</text>
+    <text x="18" y="68" class="step-title">Brief or Story</text>
+    <text x="18" y="89" class="step-desc">Paste a concept, Markdown</text>
+    <text x="18" y="106" class="step-desc">outline, or reference image.</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(262, 24)">
+    <rect width="200" height="128" rx="12" class="card pulse-2"/>
+    <circle cx="28" cy="30" r="12" fill="#e9eee3"/>
+    <path d="M28 22 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#284d3b"/>
+    <text x="48" y="34" class="step-num">STEP 02</text>
+    <text x="18" y="68" class="step-title">GPT-6 Outline</text>
+    <text x="18" y="89" class="step-desc">Plans scenes, cover prompt,</text>
+    <text x="18" y="106" class="step-desc">title, blurb &amp; 7 KDP keywords.</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(502, 24)">
+    <rect width="200" height="128" rx="12" class="card pulse-3"/>
+    <circle cx="28" cy="30" r="12" fill="#f8e7dd"/>
+    <path d="M22 35 l9-9 3 3-9 9-4 1z" fill="none" stroke="#9b4e2d" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="48" y="34" class="step-num">STEP 03</text>
+    <text x="18" y="68" class="step-title">Sunburst Artwork</text>
+    <text x="18" y="89" class="step-desc">Draws crisp black-ink pages,</text>
+    <text x="18" y="106" class="step-desc">color pairs &amp; full-wrap cover.</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(742, 24)">
+    <rect width="196" height="128" rx="12" class="card pulse-4"/>
+    <circle cx="28" cy="30" r="12" fill="#e9eee3"/>
+    <path d="M23 30 l3 3 7-7" fill="none" stroke="#284d3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="48" y="34" class="step-num">STEP 04</text>
+    <text x="18" y="68" class="step-title">Verify &amp; Export</text>
+    <text x="18" y="89" class="step-desc">GPT review + 300 DPI check,</text>
+    <text x="18" y="106" class="step-desc">then download KDP ZIP.</text>
+  </g>
+</svg>

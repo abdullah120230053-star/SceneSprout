@@ -1,0 +1,19 @@
+{
+  "name": "scenesprout",
+  "version": "1.0.0",
+  "description": "Local coloring book studio for Amazon KDP",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "check": "node --check server.mjs && node --check openai.mjs && node --check print.mjs && node --check scene-search.mjs && node --check public/app.js && node --check public/book-format.js && node --check public/scenes.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
+    "fflate": "^0.8.3",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.21.0",
+    "sharp": "^0.35.5"
+  }
+}
