@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="SceneSprout KDP Export Package Verification">
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#183829" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .panel { fill: #fffdf8; stroke: #deded1; stroke-width: 1.5; }
+      .hdr { font-family: Georgia, serif; font-size: 16px; font-weight: 700; fill: #212d26; }
+      .sub { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #536057; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #183829; }
+      .badge { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #284d3b; }
+      .prog { animation: fillBar 4.5s ease-in-out infinite; }
+      .check-1 { opacity: 0; animation: popIn 4.5s ease-in-out 0.3s infinite; }
+      .check-2 { opacity: 0; animation: popIn 4.5s ease-in-out 0.9s infinite; }
+      .check-3 { opacity: 0; animation: popIn 4.5s ease-in-out 1.5s infinite; }
+      .check-4 { opacity: 0; animation: popIn 4.5s ease-in-out 2.1s infinite; }
+      .zip-glow { animation: zipPulse 4.5s ease-in-out infinite; }
+      @keyframes fillBar {
+        0%, 8% { width: 20px; }
+        55%, 88% { width: 320px; }
+        100% { width: 20px; }
+      }
+      @keyframes popIn {
+        0%, 15% { opacity: 0; transform: scale(0.7); }
+        30%, 85% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes zipPulse {
+        0%, 50%, 100% { stroke: #deded1; }
+        65%, 85% { stroke: #284d3b; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="220" rx="14" fill="#f6f4ed"/>
+
+  <!-- Left: Verification Progress Card -->
+  <g transform="translate(24, 24)" filter="url(#shadow)">
+    <rect width="410" height="172" rx="12" class="panel"/>
+    <text x="22" y="34" class="hdr">Automated KDP Print Verification</text>
+    <text x="22" y="54" class="sub">Checks 300 effective DPI, page count, trim &amp; bleed before ZIP</text>
+
+    <!-- Progress track -->
+    <rect x="22" y="72" width="320" height="10" rx="5" fill="#e9eee3"/>
+    <rect x="22" y="72" width="20" height="10" rx="5" fill="#284d3b" class="prog"/>
+
+    <!-- Checklist items -->
+    <g transform="translate(22, 102)">
+      <circle cx="8" cy="8" r="8" fill="#e9eee3"/>
+      <path d="M4.5 8 l2.5 2.5 4.5-4.5" fill="none" stroke="#284d3b" stroke-width="2" stroke-linecap="round" class="check-1"/>
+      <text x="24" y="12" class="sub">Interior pages ≥ 300 DPI</text>
+
+      <circle cx="198" cy="8" r="8" fill="#e9eee3"/>
+      <path d="M194.5 8 l2.5 2.5 4.5-4.5" fill="none" stroke="#284d3b" stroke-width="2" stroke-linecap="round" class="check-2"/>
+      <text x="214" y="12" class="sub">pdf-lib trim &amp; count match</text>
+    </g>
+
+    <g transform="translate(22, 132)">
+      <circle cx="8" cy="8" r="8" fill="#e9eee3"/>
+      <path d="M4.5 8 l2.5 2.5 4.5-4.5" fill="none" stroke="#284d3b" stroke-width="2" stroke-linecap="round" class="check-3"/>
+      <text x="24" y="12" class="sub">Wrap cover bleed + barcode safe</text>
+
+      <circle cx="198" cy="8" r="8" fill="#e9eee3"/>
+      <path d="M194.5 8 l2.5 2.5 4.5-4.5" fill="none" stroke="#284d3b" stroke-width="2" stroke-linecap="round" class="check-4"/>
+      <text x="214" y="12" class="sub">GPT vision &amp; copy review</text>
+    </g>
+  </g>
+
+  <!-- Right: Export ZIP Contents -->
+  <g transform="translate(462, 24)" filter="url(#shadow)">
+    <rect width="474" height="172" rx="12" class="panel zip-glow"/>
+    <text x="22" y="34" class="hdr">scenesprout-kdp-book.zip</text>
+    <rect x="352" y="18" width="100" height="22" rx="11" fill="#e9eee3"/>
+    <text x="402" y="33" text-anchor="middle" class="badge">PRINT READY</text>
+
+    <!-- 4 Export File Tiles -->
+    <g transform="translate(22, 54)">
+      <rect x="0" y="0" width="208" height="44" rx="8" fill="#f6f4ed" stroke="#deded1"/>
+      <text x="14" y="20" class="mono">interior.pdf</text>
+      <text x="14" y="35" class="sub">No bleed · 24–120 pages</text>
+
+      <rect x="222" y="0" width="208" height="44" rx="8" fill="#f6f4ed" stroke="#deded1"/>
+      <text x="236" y="20" class="mono">wrap-cover.pdf</text>
+      <text x="236" y="35" class="sub">Full wrap + 0.125" bleed</text>
+
+      <rect x="0" y="56" width="208" height="44" rx="8" fill="#f6f4ed" stroke="#deded1"/>
+      <text x="14" y="76" class="mono">kdp-listing.txt</text>
+      <text x="14" y="91" class="sub">Title, blurb &amp; 7 keywords</text>
+
+      <rect x="222" y="56" width="208" height="44" rx="8" fill="#f6f4ed" stroke="#deded1"/>
+      <text x="236" y="76" class="mono">review.txt</text>
+      <text x="236" y="91" class="sub">QA report &amp; source links</text>
+    </g>
+  </g>
+</svg>

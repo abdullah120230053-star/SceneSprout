@@ -9,12 +9,27 @@
   <img src="https://img.shields.io/badge/Storage-Local%20Workspace-536057?style=flat-square" alt="Local Workspace">
 </p>
 
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#make-a-book">Make a Book</a> •
+  <a href="#turn-a-cartoon-scene-into-a-coloring-sheet">Color a Scene</a> •
+  <a href="#sample-art">Sample Art</a> •
+  <a href="#project-architecture">Architecture</a>
+</p>
+
+---
+
 # SceneSprout
 
 A local coloring-book studio for **Amazon KDP** and printable coloring sheets. Paste a brief, Markdown outline, or story—**GPT-6 Luna** plans the scenes and retail listing, **GPT Image 2.6 Sunburst** draws crisp black-ink pages, color companions, and cover art, and automated quality checks verify every asset before exporting print-ready PDFs.
 
 <p align="center">
   <img src="docs/workflow.svg" alt="SceneSprout 4-step workflow: Brief or Story to GPT-6 Outline to Sunburst Artwork to Verify and Export" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/studio-preview.svg" alt="Automated KDP Print Verification and Export ZIP Contents" width="100%">
 </p>
 
 ---
@@ -54,7 +69,8 @@ Keep the terminal open while generating. To run syntax checks across all modules
 npm run check
 ```
 
-### Environment Variables
+<details>
+<summary><strong>Environment Variables</strong></summary>
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
@@ -62,6 +78,8 @@ npm run check
 | `SERPAPI_KEY` | For **Color a scene** | SerpAPI key used for Google Images reference search. |
 | `PORT` | Optional | Server port (defaults to `4317`). |
 | `INKLEAF_DATA_DIR` | Optional | Custom directory for saved books, scenes, and exports (defaults to `./data`). |
+
+</details>
 
 ---
 
@@ -82,8 +100,9 @@ npm run check
 | **Double-sided · line art only** | 24 – 60 | `designs` (padded to even) | Black ink on white paper (no bleed) |
 
 - **Supported Trim Sizes:** `8.5 × 11 in`, `8 × 10 in`, `8.5 × 8.5 in`, `6 × 9 in`.
-- **KDP Minimum:** KDP paperback submission requires at least **24 interior pages** (books under 24 pages export as a printable edition).
-- Always confirm your exported files in the [KDP Print Previewer](https://kdp.amazon.com/en_US/help/topic/G201857950) and follow [KDP AI content guidelines](https://kdp.amazon.com/en_US/help/topic/G200672390) when publishing.
+
+> [!IMPORTANT]
+> Amazon KDP paperback submission requires at least **24 interior pages** (books under 24 pages export as a printable edition). Always confirm your exported files in the [KDP Print Previewer](https://kdp.amazon.com/en_US/help/topic/G201857950) and follow [KDP AI content guidelines](https://kdp.amazon.com/en_US/help/topic/G200672390) when publishing.
 
 ---
 
@@ -94,7 +113,8 @@ Open **Color a scene**, connect your OpenAI and [SerpAPI](https://serpapi.com/ma
 - **Single Scene:** Searches Google Images for a usable reference, generates a matching black-on-white outline PNG, and creates a side-by-side US Letter PDF (`coloring-sheet.pdf`).
 - **Full Book:** Plans a multi-page book, finds per-scene visual references, generates original illustrations (and color companions if requested), and runs final checks. Source domains and links are recorded on each card and in `review.txt`.
 
-> **Note:** The commercial reuse filter (`licenses=fmc`) is a starting point only. For KDP or commercial publishing, always verify that the source license permits your planned edits and distribution ([Google Images usage rights](https://support.google.com/websearch/answer/29508)).
+> [!NOTE]
+> The commercial reuse filter (`licenses=fmc`) is a starting point only. For KDP or commercial publishing, always verify that the source license permits your planned edits and distribution ([Google Images usage rights](https://support.google.com/websearch/answer/29508)).
 
 ---
 
@@ -131,7 +151,7 @@ inkleaf-studio/
 ├── print.mjs            # PDFKit interior/wrap-cover layout, pdf-lib verification & ZIP export
 ├── scene-search.mjs     # SerpAPI Google Images search & Sharp image normalization
 ├── Start SceneSprout.cmd
-├── docs/                # Animated README SVGs (banner.svg, workflow.svg)
+├── docs/                # Animated README SVGs (banner.svg, workflow.svg, studio-preview.svg)
 └── public/
     ├── index.html       # Hash-routed studio UI (#new, #scene, #library, #book/<id>)
     ├── app.js           # Book brief form, polling, artwork cards, listing editor & review UI
@@ -140,6 +160,22 @@ inkleaf-studio/
     ├── style.css        # Paper-and-forest-green responsive UI theme
     └── assets/          # Supplied Aladdin & Spider-Man sample WebPs and PDFs
 ```
+
+<details>
+<summary><strong>Local REST API Endpoints</strong></summary>
+
+| Method & Path | Description |
+| :--- | :--- |
+| `GET /api/status` | Returns OpenAI/SerpAPI key readiness and active image model. |
+| `POST /api/setup` | Sets `OPENAI_API_KEY` or `SERPAPI_KEY` in-memory for the current session. |
+| `GET /api/books` | Lists all saved book projects from `data/`. |
+| `POST /api/books` | Creates a new book project and starts planning. |
+| `GET /api/books/:id` | Returns book state and active background job progress. |
+| `POST /api/books/:id/{plan,generate,review,copy,prompt,stop}` | Plans, generates, reviews, updates copy/prompts, or pauses a running job. |
+| `GET /api/books/:id/export` | Verifies PDFs and streams the KDP / printable / draft ZIP package. |
+| `POST /api/scenes/create` | Auto-plans a single coloring sheet or full reference-guided book. |
+
+</details>
 
 ---
 
