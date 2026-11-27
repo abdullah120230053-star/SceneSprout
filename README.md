@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="SceneSprout — Local Coloring Book Studio for Amazon KDP" width="100%">
+  <img src="docs/banner.svg?v=2" alt="SceneSprout — Local Coloring Book Studio for Amazon KDP" width="100%">
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@ A local coloring-book studio for **Amazon KDP** and printable coloring sheets. P
 </p>
 
 <p align="center">
-  <img src="docs/studio-preview.svg" alt="Automated KDP Print Verification and Export ZIP Contents" width="100%">
+  <img src="docs/studio-preview.svg?v=2" alt="Automated KDP Print Verification and Export ZIP Contents" width="100%">
 </p>
 
 ---

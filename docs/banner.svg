@@ -84,18 +84,18 @@
   <circle cx="720" cy="230" r="85" fill="#9b4e2d" opacity="0.05"/>
 
   <!-- Left Content -->
-  <g transform="translate(56, 52)">
-    <path class="sparkle sparkle-3" d="M6 -6 L8.5 -0.5 L14 2 L8.5 4.5 L6 10 L3.5 4.5 L-2 2 L3.5 -0.5 Z" fill="#9b4e2d"/>
-    <text x="20" y="6" class="eyebrow">COLORING BOOK STUDIO</text>
+  <svg x="56" y="46" width="520" height="200" overflow="visible">
+    <path class="sparkle sparkle-3" d="M6 0 L8.5 5.5 L14 8 L8.5 10.5 L6 16 L3.5 10.5 L-2 8 L3.5 5.5 Z" fill="#9b4e2d"/>
+    <text x="20" y="12" class="eyebrow">COLORING BOOK STUDIO</text>
 
-    <text x="0" y="56" class="title" font-size="48">Scene<tspan fill="#284d3b">Sprout</tspan></text>
-    <rect x="0" y="70" width="132" height="4" rx="2" fill="url(#accentGrad)" class="shimmer"/>
+    <text x="0" y="62" class="title" font-size="48">Scene<tspan fill="#284d3b">Sprout</tspan></text>
+    <rect x="0" y="76" width="132" height="4" rx="2" fill="url(#accentGrad)" class="shimmer"/>
 
-    <text x="0" y="106" class="subtitle">Turn a story, brief, or scene into print-ready</text>
-    <text x="0" y="129" class="subtitle">coloring books and wrap covers for Amazon KDP.</text>
+    <text x="0" y="112" class="subtitle">Turn a story, brief, or scene into print-ready</text>
+    <text x="0" y="135" class="subtitle">coloring books and wrap covers for Amazon KDP.</text>
 
     <!-- Feature Pills -->
-    <g transform="translate(0, 152)">
+    <svg x="0" y="158" width="460" height="32" overflow="visible">
       <rect x="0" y="0" width="134" height="30" rx="15" fill="#fffdf8" stroke="#deded1"/>
       <circle cx="16" cy="15" r="4" fill="#284d3b"/>
       <text x="27" y="19" class="pill-text">GPT-6 Planning</text>
@@ -107,11 +107,11 @@
       <rect x="306" y="0" width="136" height="30" rx="15" fill="#fffdf8" stroke="#deded1"/>
       <circle cx="322" cy="15" r="4" fill="#4a825b"/>
       <text x="333" y="19" class="pill-text">KDP PDF + ZIP</text>
-    </g>
-  </g>
+    </svg>
+  </svg>
 
-  <!-- Right Animated Open Coloring Book Illustration (outer group handles position, inner group handles floatY) -->
-  <g transform="translate(615, 36)">
+  <!-- Right Animated Open Coloring Book Illustration -->
+  <svg x="615" y="36" width="310" height="230" overflow="visible">
     <g class="float-slow">
       <!-- Book Cover / Shadow -->
       <rect x="12" y="16" width="276" height="196" rx="12" fill="#284d3b" filter="url(#cardShadow)"/>
@@ -123,7 +123,7 @@
       <rect x="146" y="24" width="8" height="180" fill="#e5e9de"/>
 
       <!-- Left Page: Color Reference Blooms -->
-      <g transform="translate(34, 42)">
+      <svg x="34" y="42" width="100" height="156" overflow="visible">
         <rect x="0" y="0" width="100" height="132" rx="4" fill="#f6f4ed" stroke="#deded1"/>
         <!-- Sky & Sun -->
         <circle cx="74" cy="28" r="14" fill="#f3b664" class="color-bloom"/>
@@ -137,19 +137,19 @@
         <path d="M26 92 L26 64 Q42 42 58 64 L58 92" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
         <path d="M4 98 Q34 68 62 94 T96 88" fill="none" stroke="#212d26" stroke-width="2" stroke-linecap="round"/>
         <text x="50" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#536057">FULL COLOR</text>
-      </g>
+      </svg>
 
       <!-- Right Page: Animated Ink-Drawing Coloring Page -->
-      <g transform="translate(166, 42)">
+      <svg x="166" y="42" width="100" height="156" overflow="visible">
         <rect x="0" y="0" width="100" height="132" rx="4" fill="#ffffff" stroke="#deded1"/>
         <circle cx="74" cy="28" r="14" fill="none" stroke="#212d26" stroke-width="2.4" class="draw-line-delay"/>
         <path d="M26 92 L26 64 Q42 42 58 64 L58 92 Z" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linejoin="round" class="draw-line"/>
         <path d="M4 98 Q34 68 62 94 T96 88" fill="none" stroke="#212d26" stroke-width="2.4" stroke-linecap="round" class="draw-line"/>
         <path d="M4 112 Q48 90 96 110" fill="none" stroke="#212d26" stroke-width="2.2" stroke-linecap="round" class="draw-line-delay"/>
         <text x="50" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#284d3b">LINE ART</text>
-      </g>
+      </svg>
     </g>
-  </g>
+  </svg>
 
   <!-- Floating Sparkles -->
   <path class="sparkle sparkle-1" d="M604 42 L608 52 L618 56 L608 60 L604 70 L600 60 L590 56 L600 52 Z" fill="#284d3b"/>
